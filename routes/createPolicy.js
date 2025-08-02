@@ -2,7 +2,7 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const mongo = require('../helper/mongoQueries');
 const hash = require('object-hash');
-const multichain = require('../multichainAPIs');
+// const multichain = require('../multichainAPIs');
 const helper = require('../helper/stingtoHex')
 
 let app = express();
@@ -105,7 +105,7 @@ async function update(policy_data){
             "hash":hash(findDoc),
             "date":new Date()
         }
-    let publish = await multichain.publishStream("Policy",policy_data.policy_name,helper.str2hex(JSON.stringify(multichainJson))); 
+    // let publish = await multichain.publishStream("Policy",policy_data.policy_name,helper.str2hex(JSON.stringify(multichainJson))); 
         
     let response = {
             status:"success",

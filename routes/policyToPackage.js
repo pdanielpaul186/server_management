@@ -3,7 +3,7 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const mongo = require('../helper/mongoQueries');
 const hash = require('object-hash');
-const multichain = require('../multichainAPIs');
+// const multichain = require('../multichainAPIs');
 const helper = require('../helper/stingtoHex');
 const hash = require('../helper/hash').hash;
 
@@ -37,7 +37,7 @@ async function updatePckgPolicy(data){
             "hash":hash(findDoc),
             "date":new Date()
         }
-    let publish = await multichain.publishStream(streamNameHash,data.package_name,helper.str2hex(JSON.stringify(multichainJson))); 
+    // let publish = await multichain.publishStream(streamNameHash,data.package_name,helper.str2hex(JSON.stringify(multichainJson))); 
         
     res.send({
             status:"success",

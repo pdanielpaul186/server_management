@@ -1,0 +1,15 @@
+# importing node14 LTS lightweight image
+FROM node:14-alpine
+
+WORKDIR /opt/app/server_management
+
+# copying all files 
+COPY . .
+
+# copying the dependency files
+COPY package.json /opt/app/server_management
+RUN npm install 
+
+# final commands
+EXPOSE 3200
+CMD [ "npm", "start" ]

@@ -9,8 +9,8 @@ const txttojson = require('txt-file-to-json');
 const fs = require('fs');
 const textToArray = require('text-to-array');
 const plaintxttojson = require('plain-text-data-to-json');
-const multichain = require('../../multichainAPIs');
-const multichainConn = require('../../multichainConn');
+// const multichain = require('../../multichainAPIs');
+// const multichainConn = require('../../multichainConn');
 const stringToHex = require('../../helper/stingtoHex');
 const lodash = require('lodash');
 const helper = require('../../helper/hex2str');
@@ -73,9 +73,9 @@ async function multichainAPIS(txtJSON,HashedIP){
         let ipHash = HashedIP;
         //console.log(ipHash);
         console.log("Asset not found !!! creating the asset now !!!!");
-        let newAddr = await multichain.address();
+        // let newAddr = await multichain.address();
         console.log("Asset address generated !!!!");
-        let permissionAddr = await multichain.grant(newAddr);
+        // let permissionAddr = await multichain.grant(newAddr);
         console.log("Permissions given for the asset !!!!");
         let ipObject=txtJSON;
         ipObject.multichainAddress = newAddr;
@@ -112,16 +112,16 @@ async function multichainAPIS(txtJSON,HashedIP){
                 // console.log('IP HASH--->',ipHash);
                 // console.log('ADMIN ADDR--->',data.multichainAddress);
                 // console.log('Multichain ADDR--->',newAddr);
-                let asset = await multichain.issueAssetAddr(data.multichainAddress,newAddr,ipHash,1,1000);
+                // let asset = await multichain.issueAssetAddr(data.multichainAddress,newAddr,ipHash,1,1000);
                 console.log("asset created with name "+ipHash+" ");        
-                let assetSubscribe = await multichain.asset_subscribe(ipHash); 
+                // let assetSubscribe = await multichain.asset_subscribe(ipHash); 
                 console.log("asset is introduced into the chain !!!!")
                 let streamName = 'ipAddress_'+ipHash;
                 console.log(streamName);
                 let streamNameHash = hash(streamName);
-                let stream = await multichain.create(streamNameHash);
+                // let stream = await multichain.create(streamNameHash);
                 console.log("Stream created with name "+streamNameHash+" ");
-                let subscribe = await multichain.subscribe(streamNameHash);
+                // let subscribe = await multichain.subscribe(streamNameHash);
                 console.log("Stream introduced into the chain !!!!");
                }
                catch(error){

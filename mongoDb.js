@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const mongoDbUrl = 'mongodb://localhost:27017/server_snapshots';
+const mongoDbUrl = ' mongodb://0.0.0.0:27017/server_snapshots';
 let mongodb;
 
 mongoose.connect(mongoDbUrl,{useNewUrlParser: true, useUnifiedTopology: true},(err,connection)=>{

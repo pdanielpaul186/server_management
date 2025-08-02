@@ -4,7 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoDb = require('./mongoDb');
-var multichain = require('./multichainConn');
+// var multichain = require('./multichainConn');
 
 //watcher excel files to get list of packages 
 var watcherAndroidLinux = require('./watcher/packages/android');

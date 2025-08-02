@@ -22,16 +22,16 @@ sleep 5
 echo 'upgraded the system successfully !!!!'
 
 #installing mongoDB
-echo 'Installing Mongo DB'
-apt install -y mongodb
-sleep 5 
-systemctl start mongodb
-systemctl status mongodb
-sleep 5
-mongo --eval 'db.runCommand({ connectionStatus: 1 })'
-sleep 3
-echo 'Mongo DB installed Successfully'
-sleep 5
+# echo 'Installing Mongo DB'
+# apt install -y mongodb
+# sleep 5 
+# systemctl start mongodb
+# systemctl status mongodb
+# sleep 5
+# mongo --eval 'db.runCommand({ connectionStatus: 1 })'
+# sleep 3
+# echo 'Mongo DB installed Successfully'
+# sleep 5
 
 #installing multichain 
 echo 'installing multichain !!!!!'
@@ -54,6 +54,7 @@ sleep 5
 echo installed npm successfully !!!!
 nodejs -v
 npm install -g pm2 nodemon
+echo requirements installed successfully !!!!
 EOF
 echo 'moving into the server_snapshots project directory !!!!'
 cd ..
