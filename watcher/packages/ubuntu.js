@@ -8,7 +8,7 @@ const dateFormat = require('dateformat');
 const fileNamePath = require('path');
 const fs = require('fs');
 const exceljs = require('exceljs');
-const multichain = require('../../multichainAPIs');
+// const multichain = require('../../multichainAPIs');
 const helper = require('../../helper/hex2str');
 
 var parser = new excelParser();
@@ -79,7 +79,7 @@ watch.createMonitor('./Output/Ubuntu',(monitor)=>{
                                     console.log("package details updated succesfully and the event id changed");
                                     try{
                                         let multichainJSON={"hash":hash(json),"Event_ID":200,"updatedDate":now};
-                                        let publish = multichain.publishStream(streamNameHash,json.package_name,helper.str2hex(JSON.stringify(multichainJSON)));
+                                        // let publish = multichain.publishStream(streamNameHash,json.package_name,helper.str2hex(JSON.stringify(multichainJSON)));
                                         console.log("succesfully entered the event in Blockchain ")
                                     }
                                     catch(error){
@@ -128,7 +128,7 @@ watch.createMonitor('./Output/Ubuntu',(monitor)=>{
                         multichain123();
                         async function multichain123(){
                             try{
-                                let publish = await multichain.publishStream(streamNameHash,json.package_name,helper.str2hex(JSON.stringify(multichainJSON))); 
+                                // let publish = await multichain.publishStream(streamNameHash,json.package_name,helper.str2hex(JSON.stringify(multichainJSON))); 
                                 console.log("package inserted into multichain !!!!"); 
                             }
                             catch(err){
